@@ -543,13 +543,13 @@ body.backend-ui {
 }
 
 body.backend-ui.body--dark {
-  --q-primary: #b77ad8;
-  --q-secondary: #b77ad8;
-  --q-accent: #b77ad8;
-  --backend-accent-rgb: 183, 122, 216;
+  --q-primary: #c0abe7;
+  --q-secondary: #c0abe7;
+  --q-accent: #c0abe7;
+  --backend-accent-rgb: 192, 171, 231;
   --backend-tint: rgba(var(--backend-accent-rgb), 0.09);
-  --backend-page: #111318;
-  --backend-surface: #1a1d24;
+  --backend-page: #090b12;
+  --backend-surface: #090b12;
   --backend-hover: #222630;
   --backend-border: #2b2f39;
   --backend-text: #edf0f4;

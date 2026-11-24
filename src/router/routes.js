@@ -15,7 +15,9 @@ const routes = [
           image: route.query.image
         })
       },
-      {path: '/relays', component: () => import('pages/Relays.vue')},
+      process.env.ENABLE_RELAYS
+        ? {path: '/relays', component: () => import('pages/Relays.vue')}
+        : {path: '/relays', redirect: '/instances'},
       {path: '/activity', component: () => import('pages/Activity.vue')},
       {path: '/subscriptions', component: () => import('pages/Subscriptions.vue')},
       {path: '/payments', component: () => import('pages/Payments.vue')},

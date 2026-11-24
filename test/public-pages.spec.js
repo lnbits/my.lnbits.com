@@ -77,3 +77,30 @@ test('signed-in mobile users can navigate from terms to instances with the menu'
   await expect(page).toHaveURL(/\/instances$/)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
+
+for (const mobile of [false, true]) {
+  test(`relay navigation is coming soon on ${mobile ? 'mobile' : 'desktop'}`, async ({page}) => {
+    test.skip(process.env.ENABLE_RELAYS === 'true', 'Relay UI is enabled')
+    if (mobile) await page.setViewportSize({width: 390, height: 844})
+    await page.addInitScript(() => localStorage.setItem('email', 'public-pages@example.com'))
+    await page.goto('/relays')
+    await expect(page).toHaveURL(/\/instances$/)
+    await expect(page.getByRole('button', {name: 'New Relay', exact: true})).toHaveCount(0)
+    if (mobile) await page.getByRole('button', {name: 'Menu', exact: true}).click()
+
+    const relayMenu = page.locator('.app-navigation').getByRole('link', {name: /Nostr & Iroh Relays/})
+    await expect(relayMenu).toHaveAttribute('aria-disabled', 'true')
+    await expect(relayMenu).not.toHaveAttribute('href')
+    await expect(relayMenu).toContainText('Coming soon')
+    await relayMenu.hover()
+    await expect(page.getByRole('tooltip')).toHaveText('Coming soon')
+    await relayMenu.dispatchEvent('click')
+    await relayMenu.focus()
+    await expect(relayMenu).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/\/instances$/)
+
+    await page.locator('.app-navigation').getByRole('link', {name: 'Terms of Service', exact: true}).click()
+    await expect(page).toHaveURL(/\/terms-of-service$/)
+  })
+}

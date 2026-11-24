@@ -1,5 +1,7 @@
 const {expect, test} = require('@playwright/test')
 
+test.skip(process.env.ENABLE_RELAYS !== 'true', 'Relay UI is disabled by default')
+
 const pricing = {
   premium: {
     label: 'Premium',

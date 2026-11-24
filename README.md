@@ -17,6 +17,16 @@ quasar build
 
 ## Relay frontend integration
 
+The relay UI is disabled by default. The menu shows “Coming soon” with a tooltip,
+and `/relays` redirects to `/instances`. To enable it locally, restart the dev server
+with `ENABLE_RELAYS=true npm run dev`. For a build with relays enabled, run
+`ENABLE_RELAYS=true npm run build`.
+
+`npm test` checks the disabled state. To run the existing relay workflow tests,
+stop any running dev server first, then run
+`ENABLE_RELAYS=true npm test -- test/relays.spec.js` so Playwright starts a server
+with the same setting.
+
 `/relays` shares the instance lifecycle, payment, subscription and activity APIs.
 The customer plan selectors and payment controls remain in this repository:
 

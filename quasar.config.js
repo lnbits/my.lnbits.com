@@ -62,7 +62,9 @@ module.exports = configure(function (/* ctx */) {
 
       // publicPath: '/',
       // analyze: true,
-      // env: {},
+      env: {
+        ENABLE_RELAYS: process.env.ENABLE_RELAYS === 'true'
+      },
       // rawDefine: {}
       // ignorePublicFolder: true,
       // minify: false,

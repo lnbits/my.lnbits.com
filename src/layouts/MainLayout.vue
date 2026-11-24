@@ -57,13 +57,23 @@
             <q-item-label>LNbits Instances</q-item-label>
           </q-item-section>
         </q-item>
-        <q-item role="link" to="/relays" active-class="text-primary">
+        <q-item
+          role="link"
+          :to="relaysEnabled ? '/relays' : undefined"
+          :aria-disabled="relaysEnabled ? undefined : 'true'"
+          :clickable="!relaysEnabled"
+          :style="relaysEnabled ? undefined : {cursor: 'not-allowed'}"
+          :class="{'text-grey': !relaysEnabled}"
+          active-class="text-primary"
+        >
           <q-item-section avatar>
             <q-icon name="hub" />
           </q-item-section>
           <q-item-section>
             <q-item-label>Nostr &amp; Iroh Relays</q-item-label>
+            <q-item-label v-if="!relaysEnabled" caption>Coming soon</q-item-label>
           </q-item-section>
+          <q-tooltip v-if="!relaysEnabled">Coming soon</q-tooltip>
         </q-item>
         <q-item role="link" to="/payments" active-class="text-primary">
           <q-item-section avatar>
@@ -140,6 +150,7 @@ export default defineComponent({
 
     return {
       q: $q,
+      relaysEnabled: process.env.ENABLE_RELAYS,
       leftDrawerOpen,
       toggleLeftDrawer() {
         leftDrawerOpen.value = !leftDrawerOpen.value
