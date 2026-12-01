@@ -13,6 +13,10 @@ const normalizeApiEnv = env => {
 }
 
 const getApiBaseUrl = apiEnv => {
+  if (window.location.hostname === 'my.lnbitssandbox.com') {
+    return 'https://api.lnbitssandbox.com'
+  }
+
   if (apiEnv === 'dev') {
     return 'https://api.dev.lnbits.com'
   }
